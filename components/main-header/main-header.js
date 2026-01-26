@@ -3,6 +3,9 @@ import logoImg from '@/assets/logo.png'
 import classes from './main-header.module.css'
 import Image from "next/image"
 import MainHeaderBackground from "./main-header-background"
+import NavLink from "./nav-link"
+
+
 
 export default function MainHeader() {
     return(
@@ -13,17 +16,17 @@ export default function MainHeader() {
                     <Image src={logoImg} alt='A plate with food with it' priority/>
                     NextLevel Food
                 </Link>
+
                 <nav className={classes.nav}>
                     <ul>
-                        <li>
-                            <Link href='/meals'>Browse Meals</Link>
-                        </li>
-                        <li>
-                            <Link href='/community'>Foodies Community</Link>
-                        </li>
+                       <li>
+                        <NavLink href='/meals' children='Browse Meals'/>
+                       </li> 
+                       <li>
+                        <NavLink href='/community' children='Foodies Community'/>
+                       </li> 
                     </ul>
-                </nav>
-            </header>
+                </nav>    
+             </header>   
         </>
-    )
-}
+    )}  

@@ -1,11 +1,24 @@
-import Link from "next/link"
+import classes from './page.module.css'
+import Link from 'next/link'
+import MealsGrid from '@/components/meals/meals.grid'
+import { getMeals } from '../lib/meals'
 
-export default function MealsPage() {
+export default async function MealsPage() {
+    const meals = await getMeals();
     return(
-        <main>
-            <h1>This is The Meals Page</h1>
-            <p><Link href='/meals/recipe-1'>First Meal</Link></p>
-            <p><Link href='/meals/recipe-2'>Second Meal</Link></p>
-        </main>
+        <>
+            <header className={classes.header}>
+                <h1>Delicious Meals, Created <span className={classes.highlight}>by you</span></h1>
+                <p>Choose your recipe and cook it yourself. It is easy and fun.</p>
+                <p className={classes.cta}>
+                    <Link href="/meals/share">
+                        Share Your Favorite Recipe
+                    </Link>
+                </p>
+            </header>
+            <main className={classes.main}>
+                <MealsGrid meals={meals} />
+            </main>
+        </>
     )
 }
